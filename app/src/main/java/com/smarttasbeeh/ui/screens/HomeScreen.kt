@@ -21,7 +21,6 @@ fun HomeScreen(vm: MainViewModel, onStart: () -> Unit, onStop: () -> Unit) {
     val state by vm.listening.collectAsStateWithLifecycle()
     val recent by vm.recent.collectAsStateWithLifecycle()
     val review by vm.review.collectAsStateWithLifecycle()
-    val heard by vm.heard.collectAsStateWithLifecycle()
     val names = rows.associate { it.id to it.phrase }
 
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -44,7 +43,6 @@ fun HomeScreen(vm: MainViewModel, onStart: () -> Unit, onStop: () -> Unit) {
                     }
                 )
                 state.message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                if (state.listening && heard.isNotBlank()) Text("سمعت: $heard", style = MaterialTheme.typography.bodySmall)
             }
         }
         if (recent.isNotEmpty()) item {

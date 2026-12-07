@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Room
 import androidx.room.withTransaction
 import com.smarttasbeeh.core.*
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
 class TasbeehRepository(context: Context) {
@@ -17,9 +16,6 @@ class TasbeehRepository(context: Context) {
     val recent = dao.events(COUNTED)
     val review = dao.events(REVIEW)
     val settingsFlow = dao.settingsFlow().map { it ?: UserSettingsEntity() }
-    /** آخر نص سمعه مدقق التعرف على الكلام (في الذاكرة فقط). */
-    val heard = MutableStateFlow("")
-    fun heardText(text: String) { heard.value = text }
 
     suspend fun seed() = db.withTransaction {
         if (dao.dhikrCount() == 0) DefaultDhikr.list.forEachIndexed { i, d ->

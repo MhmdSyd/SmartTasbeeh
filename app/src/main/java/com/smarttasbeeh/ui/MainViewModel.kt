@@ -27,7 +27,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val recent = repo.recent.state(emptyList())
     val review = repo.review.state(emptyList())
     val settings = repo.settingsFlow.state(UserSettingsEntity())
-    val heard = repo.heard.asStateFlow()
     val listening = ListeningBus.state.asStateFlow()
     val enrollment = MutableStateFlow(Enrollment())
 

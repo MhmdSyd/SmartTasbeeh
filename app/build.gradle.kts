@@ -15,11 +15,12 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         resourceConfigurations += "ar"
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     buildFeatures { compose = true }
@@ -28,16 +29,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    androidResources { noCompress += "ort" }
 }
 
 dependencies {
     implementation(project(":core"))
-    if (file("libs/sherpa-onnx.aar").exists()) {
-        implementation(files("libs/sherpa-onnx.aar"))
-    } else {
-        throw GradleException("شغّل أولاً: bash scripts/fetch_models.sh")
-    }
     val compose = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(compose)
     implementation("androidx.compose.material3:material3")

@@ -22,7 +22,6 @@ import com.smarttasbeeh.R
 import com.smarttasbeeh.TasbeehApp
 import com.smarttasbeeh.audio.AudioRecorder
 import com.smarttasbeeh.core.*
-import com.smarttasbeeh.recognition.ArabicAsrEngine
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 
@@ -74,11 +73,6 @@ class AudioRecognitionService : Service() {
         val writer = launch(Dispatchers.IO + NonCancellable) {
             for (r in results) repo.record(sessionId, r)
         }
-        val segments = Channel<FloatArray>(1, kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST)
-        val asr = if (settings.asrCheck) ArabicAsrEngine.createOrNull(assets) else null
-        val asrJob = asr?.let { engine ->
-            launch { for (s in segments) repo.heardText(engine.transcribe(s)) }
-        }
         val vibrator = getSystemService(Vibrator::class.java)
         val pipeline = RecognitionPipeline(
             detector = TemplateRepetitionDetector(templates, threshold),
@@ -88,8 +82,7 @@ class AudioRecognitionService : Service() {
                     vibrator?.vibrate(VibrationEffect.createOneShot(25, VibrationEffect.DEFAULT_AMPLITUDE))
                 }
             },
-            onSpeech = { ListeningBus.state.value = ListeningState(listening = true, speaking = it) },
-            onSegment = asr?.let { { s: FloatArray -> segments.trySend(s); Unit } }
+            onSpeech = { ListeningBus.state.value = ListeningState(listening = true, speaking = it) }
         )
         ListeningBus.state.value = ListeningState(listening = true)
         var error: String? = null
@@ -100,9 +93,6 @@ class AudioRecognitionService : Service() {
                 pipeline.finish()
                 results.close()
                 writer.join()
-                segments.close()
-                asrJob?.cancelAndJoin()
-                asr?.release()
                 repo.endSession(sessionId, System.currentTimeMillis() - started)
                 finish(error)
             }

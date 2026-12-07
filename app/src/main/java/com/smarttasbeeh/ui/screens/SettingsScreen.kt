@@ -5,17 +5,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.smarttasbeeh.recognition.ArabicAsrEngine
 import com.smarttasbeeh.ui.MainViewModel
 
 @Composable
 fun SettingsScreen(vm: MainViewModel) {
     val s by vm.settings.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val hasModel = remember { ArabicAsrEngine.available(context.assets) }
     var sensitivity by remember(s.sensitivity) { mutableFloatStateOf(s.sensitivity) }
     var confirm by remember { mutableStateOf(false) }
 
@@ -27,7 +23,6 @@ fun SettingsScreen(vm: MainViewModel) {
         Text("إذا فاتتك تكرارات فارفعها، وإذا حُسب ما لم تقله فاخفضها. تُطبَّق عند بدء استماع جديد.",
             style = MaterialTheme.typography.bodySmall)
         Toggle("اهتزاز عند العدّ", s.vibrate, true) { vm.save(s.copy(vibrate = it)) }
-        Toggle("عرض النص المسموع (يستهلك بطارية أكثر)", s.asrCheck && hasModel, hasModel) { vm.save(s.copy(asrCheck = it)) }
         OutlinedButton(onClick = { confirm = true }) { Text("تصفير كل العدّادات") }
         Text("يعمل التطبيق دون إنترنت، ولا يحفظ التسجيلات الصوتية.", style = MaterialTheme.typography.bodySmall)
     }
