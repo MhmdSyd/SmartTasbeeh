@@ -1,0 +1,9 @@
+.gradle/
+build/
+*/build/
+local.properties
+app/libs/*.aar
+app/src/main/assets/models/asr/*
+*.jks
+*.keystore
+__pycache__/

@@ -1,0 +1,3 @@
+file,speaker,gender,dialect,speed,noise,dhikr_id,start_ms,end_ms
+s01_001.wav,s01,female,egyptian,fast,quiet,subhan_allah,120,780
+s01_001.wav,s01,female,egyptian,fast,quiet,subhan_allah,780,1410
