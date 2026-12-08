@@ -2,14 +2,14 @@ package com.smarttasbeeh.core
 
 /** يضبط العتبة من تفاوت عينات المستخدم لنفس الذكر. القيم مبدئية وتحتاج معايرة بتسجيلات حقيقية. */
 object ThresholdCalibrator {
-    const val MIN = 0.12f
+    const val MIN = 0.25f
     const val MAX = 0.35f
 
     fun calibrate(templates: List<VoiceTemplate>): Float {
         val spreads = templates.groupBy { it.dhikrId }.values.flatMap { g ->
             g.indices.flatMap { i -> (i + 1 until g.size).map { j -> distance(g[i], g[j]) } }
         }.sorted()
-        if (spreads.isEmpty()) return TemplateRepetitionDetector.DEFAULT_THRESHOLD
+        if (spreads.isEmpty()) return MIN
         return (spreads[spreads.size * 3 / 4] * 1.35f).coerceIn(MIN, MAX)
     }
 

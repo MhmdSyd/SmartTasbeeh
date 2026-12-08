@@ -105,7 +105,7 @@ class CoreTest {
     }
     @Test fun calibrationStaysInBounds() {
         val one = templates("a")
-        assertEquals(TemplateRepetitionDetector.DEFAULT_THRESHOLD, ThresholdCalibrator.calibrate(one), 1e-6f)
+        assertEquals(ThresholdCalibrator.MIN, ThresholdCalibrator.calibrate(one), 1e-6f)
         val two = one + VoiceTemplate.fromAudio("a", Synth.say("a", 1.2f, 150f))!!
         assertTrue(ThresholdCalibrator.calibrate(two) in ThresholdCalibrator.MIN..ThresholdCalibrator.MAX)
     }
